@@ -1,6 +1,6 @@
 altgraph==0.17.5
 cffi==2.1.1
-cryptography==46.0.5
+cryptography==50.0.0
 grpcio==1.78.0
 grpcio-tools==1.78.0
 grpclib==0.4.9
