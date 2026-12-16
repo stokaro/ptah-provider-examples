@@ -1,0 +1,7 @@
+/build/
+/.venv/
+**/__pycache__/
+**/node_modules/
+**/target/
+**/bin/
+**/obj/
