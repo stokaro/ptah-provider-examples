@@ -1,6 +1,6 @@
 # Rust provider
 
-Use Rust 1.96.0 through rustup, Cargo, Bash, Protobuf's `protoc`, a C compiler, and OpenSSL development libraries. This example requires provider
+Use Rust 1.96.0 through rustup, Cargo, Bash, Protobuf's `protoc` and standard protobuf definitions, a C compiler, and OpenSSL development libraries. This example requires provider
 contract 26.0. The [repository README](../README.md) lists its engine
 and SQL scope.
 

@@ -61,8 +61,8 @@ jobs:
           sudo apt-get update
           case "$LANGUAGE" in
             cpp) sudo apt-get install -y --no-install-recommends libgrpc++-dev protobuf-compiler-grpc libprotobuf-dev libssl-dev libsqlite3-dev ;;
-            rust) sudo apt-get install -y --no-install-recommends protobuf-compiler libssl-dev ;;
-            typescript) sudo apt-get install -y --no-install-recommends protobuf-compiler ;;
+            rust) sudo apt-get install -y --no-install-recommends protobuf-compiler libprotobuf-dev libssl-dev ;;
+            typescript) sudo apt-get install -y --no-install-recommends protobuf-compiler libprotobuf-dev ;;
           esac
 
       - name: Install the pinned Ptah and conformance runner

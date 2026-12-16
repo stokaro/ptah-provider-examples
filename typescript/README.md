@@ -1,6 +1,6 @@
 # TypeScript provider
 
-Use Node.js 24.22.3 with npm, Protobuf's `protoc`, and Bash. macOS also needs `codesign` for the local executable. This example requires provider
+Use Node.js 24.22.3 with npm, Protobuf's `protoc` and standard protobuf definitions, and Bash. macOS also needs `codesign` for the local executable. This example requires provider
 contract 26.0. The [repository README](../README.md) lists its engine
 and SQL scope.
 
