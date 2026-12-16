@@ -1,0 +1,47 @@
+{
+  "calls": [
+    {
+      "name": "analyze-example-ddl",
+      "method": "AnalyzeSQL",
+      "request": {"engine": "polyglot", "sources": ["CREATE TABLE \"notes\" (\"id\" INTEGER NOT NULL PRIMARY KEY, \"body\" TEXT);\nDROP TABLE \"notes\";"]}
+    },
+    {
+      "name": "refuse-unsupported-sql",
+      "method": "AnalyzeSQL",
+      "request": {"engine": "polyglot", "sources": ["SELECT 1;"]},
+      "refused": true
+    }
+  ],
+  "live": {
+    "lock_name": "example-conformance",
+    "changes": [
+      {
+        "name": "round-trip-table",
+        "apply": {
+          "render": {
+            "engine": "polyglot",
+            "changes": [{
+              "id": "create-notes",
+              "object": {"engine": "polyglot", "kind": "table", "name": "notes"},
+              "createTable": {"columns": [
+                {"name": "id", "type": "INTEGER", "primaryKey": true},
+                {"name": "body", "type": "TEXT", "nullable": true}
+              ]}
+            }]
+          }
+        },
+        "revert": {
+          "render": {
+            "engine": "polyglot",
+            "changes": [{
+              "id": "drop-notes",
+              "object": {"engine": "polyglot", "kind": "table", "name": "notes"},
+              "dropTable": {}
+            }]
+          }
+        }
+      }
+    ],
+    "refused": [{"changeId": "unsupported", "sql": "SELECT 1;"}]
+  }
+}

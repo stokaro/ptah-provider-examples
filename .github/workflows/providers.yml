@@ -1,0 +1,87 @@
+name: Provider examples
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: providers-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PTAH_VERSION: '0.42.1'
+  PTAH_LINUX_AMD64_SHA256: '657df5bbc5ab1531ef1eb6d0ed06b000e4ff154919b7860b306de099a04960fc'
+  PTAH_PROVIDER_SDK_VERSION: 'v0.50.0'
+
+jobs:
+  provider:
+    name: ${{ matrix.language }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [python, csharp, cpp, rust, typescript]
+    env:
+      LANGUAGE: ${{ matrix.language }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version: '1.27.5'
+          cache: false
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13.18'
+
+      - uses: actions/setup-node@v7
+        if: matrix.language == 'typescript'
+        with:
+          node-version: '24.22.3'
+          cache: npm
+          cache-dependency-path: typescript/package-lock.json
+
+      - uses: actions/setup-dotnet@v5
+        if: matrix.language == 'csharp'
+        with:
+          global-json-file: csharp/global.json
+
+      - name: Install native build prerequisites
+        if: contains(fromJSON('["cpp","rust","typescript"]'), matrix.language)
+        run: |
+          sudo apt-get update
+          case "$LANGUAGE" in
+            cpp) sudo apt-get install -y --no-install-recommends libgrpc++-dev protobuf-compiler-grpc libprotobuf-dev libssl-dev libsqlite3-dev ;;
+            rust) sudo apt-get install -y --no-install-recommends protobuf-compiler libprotobuf-dev libssl-dev ;;
+            typescript) sudo apt-get install -y --no-install-recommends protobuf-compiler libprotobuf-dev ;;
+          esac
+
+      - name: Install the pinned Ptah and conformance runner
+        run: |
+          tools="$RUNNER_TEMP/ptah-tools"
+          mkdir -p "$tools"
+          archive="ptah_${PTAH_VERSION}_linux_amd64.tar.gz"
+          curl --fail --silent --show-error --location --retry 3 \
+            "https://github.com/stokaro/ptah/releases/download/v${PTAH_VERSION}/$archive" \
+            --output "$tools/$archive"
+          printf '%s  %s\n' "$PTAH_LINUX_AMD64_SHA256" "$tools/$archive" | sha256sum --check
+          tar -xzf "$tools/$archive" -C "$tools" ptah
+          GOBIN="$tools" go install "ptah.run/provider-sdk/cmd/ptah-provider-conformance@${PTAH_PROVIDER_SDK_VERSION}"
+
+      - name: Build the example executable
+        run: '"./$LANGUAGE/build.sh" "$RUNNER_TEMP/provider"'
+
+      - name: Check protocol and apply a real schema through Ptah
+        run: |
+          python3 check.py "$LANGUAGE" "$RUNNER_TEMP/provider/ptah-provider-$LANGUAGE" \
+            --ptah "$RUNNER_TEMP/ptah-tools/ptah" \
+            --conformance "$RUNNER_TEMP/ptah-tools/ptah-provider-conformance"

@@ -1,0 +1,23 @@
+[package]
+name = "ptah-provider-rust"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+base64 = "0.22.1"
+libc = "0.2"
+openssl = "0.10"
+percent-encoding = "2.3.2"
+prost = "0.14"
+regex = "1.12"
+rusqlite = { version = "0.37", features = ["bundled"] }
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "sync", "time"] }
+tokio-openssl = "0.6.5"
+tokio-stream = "0.1.17"
+tonic = "0.14"
+tonic-prost = "0.14"
+uuid = { version = "1", features = ["v4"] }
+
+[build-dependencies]
+tonic-prost-build = "0.14"

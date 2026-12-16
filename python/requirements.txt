@@ -1,0 +1,18 @@
+altgraph==0.17.5
+cffi==2.1.1
+cryptography==46.0.5
+grpcio==1.78.0
+grpcio-tools==1.78.0
+grpclib==0.4.9
+h2==4.4.1
+hpack==4.2.0
+hyperframe==6.1.0
+macholib==1.16.4; sys_platform == "darwin"
+multidict==7.3.0
+packaging==26.4
+protobuf==6.33.6
+pycparser==3.12
+pyinstaller==6.18.0
+pyinstaller-hooks-contrib==2026.11
+setuptools==84.2.1
+typing_extensions==4.16.0
