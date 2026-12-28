@@ -4,7 +4,7 @@
   "dependencies": {
     "@grpc/grpc-js": "1.14.7",
     "@grpc/proto-loader": "0.8.1",
-    "node-forge": "1.4.5"
+    "node-forge": "1.5.0"
   },
   "devDependencies": {
     "esbuild": "0.28.1",
